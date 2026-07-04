@@ -1,0 +1,9 @@
+pyserial
+psutil
+pycaw
+comtypes
+wmi
+pywin32
+pynvml
+winsdk
+winshell
