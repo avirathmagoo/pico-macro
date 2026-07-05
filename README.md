@@ -50,9 +50,9 @@
 
 ## 🖼️ Gallery
 
-| System dashboard | Music dashboard | Build shot |
-|:---:|:---:|:---:|
-| <img src="images/dashboard-system.jpeg" width="220"> | <img src="images/dashboard-music.jpeg" width="220"> | <img src="images/build-shot.jpeg" width="220"> |
+| System dashboard | Music dashboard | Build shot | PC Setup |
+|:---:|:---:|:---:|:---:|
+| <img src="images/dashboard-system.jpeg" width="220"> | <img src="images/dashboard-music.jpeg" width="220"> | <img src="images/build-shot.jpeg" width="220"> | <img src="images/PC-Setup.jpeg" width="440"> |
 
 
 ---

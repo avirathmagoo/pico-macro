@@ -15,6 +15,7 @@ service loop.
 
 import asyncio
 import logging
+import time
 
 log = logging.getLogger("macropad.media_session")
 
@@ -28,8 +29,31 @@ except Exception:
     log.warning("winsdk unavailable - now-playing info will be empty")
 
 
+_loop = None
+_manager = None
+_manager_last_refresh = 0
+_MANAGER_TTL_SEC = 60
+
+
+def _ensure_loop():
+    global _loop
+    if _loop is None:
+        _loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(_loop)
+    return _loop
+
+
+async def _ensure_manager():
+    global _manager, _manager_last_refresh
+    now = time.monotonic()
+    if _manager is None or (now - _manager_last_refresh) > _MANAGER_TTL_SEC:
+        _manager = await MediaManager.request_async()
+        _manager_last_refresh = now
+    return _manager
+
+
 async def _get_media_info_async():
-    manager = await MediaManager.request_async()
+    manager = await _ensure_manager()
     session = manager.get_current_session()
     if session is None:
         return None
@@ -73,8 +97,12 @@ def get_media_info():
         return empty
 
     try:
-        result = asyncio.run(_get_media_info_async())
+        result = _ensure_loop().run_until_complete(
+            asyncio.wait_for(_get_media_info_async(), timeout=3.0)
+        )
         return result if result is not None else empty
     except Exception:
         log.exception("Failed to read media session info")
+        global _manager
+        _manager = None  # force a fresh manager next time, in case it's stale
         return empty

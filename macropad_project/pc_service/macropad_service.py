@@ -30,7 +30,10 @@ import media_session
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-    handlers=[logging.StreamHandler(sys.stdout)],
+    handlers=[
+        logging.StreamHandler(sys.stdout),
+        logging.FileHandler("macropad_service.log", encoding="utf-8"),
+    ],
 )
 log = logging.getLogger("macropad.service")
 
@@ -200,6 +203,8 @@ def main():
         service.run_forever()
     except KeyboardInterrupt:
         log.info("Shutting down")
+    except Exception:
+        log.exception("Service crashed unexpectedly")
 
 
 if __name__ == "__main__":
