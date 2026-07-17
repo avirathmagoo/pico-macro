@@ -1,15 +1,3 @@
-"""
-system_stats.py - CPU/RAM (psutil), GPU (pynvml), and disk *activity*
-(Windows Performance Counters via wmi).
-
-IMPORTANT (documented pitfall from this project's build history):
-psutil.disk_usage().percent is "how full is the drive" - a completely
-different metric from what Task Manager labels "Disk" (percentage of time
-the disk has been busy servicing I/O). Only the Win32_PerfFormattedData
-performance counters expose the activity metric. This module deliberately
-never touches psutil.disk_usage() for the dashboard's Disk row.
-"""
-
 import logging
 
 import psutil

@@ -1,17 +1,3 @@
-"""
-install_startup_shortcut.py - run this ONCE, manually, after you've
-confirmed `python macropad_service.py` works correctly from a terminal.
-
-It drops a .lnk shortcut into your Windows Startup folder that launches
-the service with pythonw.exe (the windowless variant of the Python
-interpreter also installed alongside python.exe) so it runs silently in
-the background every time you log in - no terminal window, no manual
-step, matching the "just plug it in" goal for the finished project.
-
-Re-run it any time to refresh the shortcut (e.g. if you move the project
-folder) - it overwrites the previous one.
-"""
-
 import os
 import sys
 

@@ -1,14 +1,3 @@
-"""
-Central configuration for the macropad PC service.
-
-Most values here don't need to change. The one thing worth double-checking
-after first flashing the firmware is SERIAL_PORT_OVERRIDE, only if
-auto-detection (by USB VID:PID) doesn't find your device for some reason
-(e.g. you changed idVendor/idProduct in usb_descriptors.c).
-"""
-
-# USB identity of the Pico as declared in usb_descriptors.c
-# (idVendor = 0xCafe, idProduct = 0x4011)
 USB_VID = 0xCAFE
 USB_PID = 0x4011
 

@@ -1,14 +1,3 @@
-"""
-audio.py - the single source of truth for "what is the system volume/mute
-state right now" (see project design notes). The Pico never guesses its
-own volume level; it only ever displays what this module reports.
-
-Also owns the *reliable* mic-mute toggle path: the firmware's dedicated
-Mic Mute switch sends a "CMD,MICMUTE" line over the same CDC connection
-the stats flow out on, and this module is what actually flips the real
-Windows capture-device mute state via pycaw.
-"""
-
 import logging
 import time
 

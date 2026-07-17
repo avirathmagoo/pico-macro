@@ -1,20 +1,3 @@
-"""
-macropad_service.py - the only file that touches the serial port.
-
-Responsibilities:
-  - Find and (re)connect to the Pico's CDC virtual COM port automatically.
-  - Poll audio / system / media data at their own appropriate cadences
-    (see config.py) rather than one fixed interval for everything.
-  - Assemble one STATS line per send cycle and write it to the Pico.
-  - Read any command lines the Pico sends back (currently just
-    "CMD,MICMUTE") and act on them via audio.py.
-  - Never crash the whole service because one subsystem (Spotify/media,
-    GPU, disk) hiccupped - every reader degrades to a safe default instead.
-
-Run this with pythonw.exe (no console window) for daily use; see
-install_startup_shortcut.py for wiring it to run automatically at login.
-"""
-
 import logging
 import sys
 import time

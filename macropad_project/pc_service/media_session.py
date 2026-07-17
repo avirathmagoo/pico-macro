@@ -1,18 +1,3 @@
-"""
-media_session.py - now-playing info pulled from Windows' own System Media
-Transport Controls (SMTC) via the Windows Runtime (winrt) media control
-API. This replaces a Spotify Web API / OAuth integration: no developer app
-registration, no token refresh, and it works with whatever app currently
-owns the OS "now playing" session (Spotify desktop app, Spotify web player
-in a browser, YouTube Music, etc.) instead of being tied to one service.
-
-Isolated in its own module deliberately, same reasoning as the Spotify
-client would have had: this is the one part of the service that talks to
-an external (OS-level async) API, so if it's ever unavailable this module
-must degrade to empty now-playing fields rather than taking down the main
-service loop.
-"""
-
 import asyncio
 import logging
 import time
